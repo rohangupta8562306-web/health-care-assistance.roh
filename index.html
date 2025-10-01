@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HealthAssist — Your Healthcare Companion</title>
+  <meta name="description" content="A clean, responsive Healthcare Assistant website built with HTML, CSS, and media queries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header aria-label="Primary">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="HealthAssist Home">
+        <span class="logo" aria-hidden="true">HA</span>
+        <span>HealthAssist</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <button class="btn ghost menu-btn" aria-expanded="false" aria-controls="mobile-nav" style="display:none">☰ Menu</button>
+        <ul id="desktop-nav">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#appointments">Appointments</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="cta">
+        <a class="btn ghost" href="#appointments">Sign in</a>
+        <a class="btn primary" href="#appointments">Book Now</a>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-nav" hidden>
+      <div class="container" style="padding: 0 0 16px">
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:10px">
+          <li><a class="btn ghost" href="#features">Features</a></li>
+          <li><a class="btn ghost" href="#appointments">Appointments</a></li>
+          <li><a class="btn ghost" href="#faq">FAQ</a></li>
+          <li><a class="btn ghost" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <h1 class="title">Your 24/7 Healthcare Assistant — simple, safe, and personalized.</h1>
+        <p class="subtitle">Check symptoms, book appointments, and chat with a licensed clinician — all in one place. Built to be accessible and fast on any device.</p>
+        <div class="statbar">
+          <span class="pill" aria-label="Average response time under 2 minutes">⚡ Under 2 min response</span>
+          <span class="pill" aria-label="Over fifty thousand patients served">👥 50K+ patients</span>
+          <span class="pill" aria-label="HIPAA-compliant platform">🔒 HIPAA-ready</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2 style="margin:0 0 8px">Live Assistant Preview</h2>
+        <div class="mock" role="region" aria-label="Chat preview">
+          <header class="nav" style="padding:0;">
+            <div class="brand" style="gap:8px"><span class="logo" style="inline-size:28px; block-size:28px">😊</span><b>Nurse Ava</b></div>
+            <button class="btn ghost" aria-label="Start new chat">↻ Reset</button>
+          </header>
+          <div class="chat" aria-live="polite">
+            <div class="bubble bot">Hi! I’m Nurse Ava. What brings you in today?</div>
+            <div class="bubble user">I’ve had a sore throat and mild fever since yesterday.</div>
+            <div class="bubble bot">Thanks for sharing. Any difficulty breathing, rash, or severe pain?</div>
+            <div class="bubble user">No, just discomfort when swallowing.</div>
+            <div class="bubble bot">That helps. I’ll share self-care steps and set you up with a same-day visit if needed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Everything you need to feel better</h2>
+        <p class="section-sub">HealthAssist brings triage, scheduling, and follow-up together in a secure, user-friendly experience.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">💬</div>
+            <h3>Smart Symptom Checker</h3>
+            <p>Answer a few questions to get safe next steps and when to seek urgent care.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">📅</div>
+            <h3>One-Tap Booking</h3>
+            <p>Book in-person or virtual visits. Automated reminders keep you on track.</p>
+          </article>
+          <article class="card">
+            <div class="service-icon" aria-hidden="true">🔐</div>
+            <h3>Privacy First</h3>
+            <p>Data encryption at rest and in transit. You control what you share.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment form -->
+    <section id="appointments">
+      <div class="container">
+        <h2 class="section-title">Book an appointment</h2>
+        <p class="section-sub">We’ll confirm your slot by email and SMS.</p>
+        <form class="card" aria-label="Appointment form" onsubmit="return handleSubmit(event)">
+          <div class="form">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" required placeholder="Jane Doe" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="+91 98765 43210" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@example.com" />
+            </div>
+            <div>
+              <label for="type">Visit type</label>
+              <select id="type" name="type" required>
+                <option value="">Choose…</option>
+                <option>General consultation</option>
+                <option>Pediatrics</option>
+                <option>Dermatology</option>
+                <option>Telemedicine</option>
+              </select>
+            </div>
+            <div>
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div>
+              <label for="time">Preferred time</label>
+              <input id="time" name="time" type="time" required />
+            </div>
+            <div class="full">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" placeholder="Share symptoms, allergies, medications, etc."></textarea>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content: space-between; margin-top: 16px; gap: 12px; flex-wrap: wrap">
+            <label style="display:flex; align-items:center; gap:8px; color:var(--muted)"><input id="agree" type="checkbox" required /> I agree to the Terms & Privacy</label>
+            <button class="btn primary" type="submit">Confirm booking</button>
+          </div>
+          <p id="form-msg" role="status" style="margin:12px 0 0; color:var(--accent); font-weight:700"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <p class="section-sub">Quick answers about how HealthAssist works.</p>
+        <details class="card">
+          <summary>Is this a replacement for emergency care?</summary>
+          <p>No. If you have chest pain, trouble breathing, or severe symptoms, call your local emergency number immediately.</p>
+        </details>
+        <details class="card">
+          <summary>How do you protect my data?</summary>
+          <p>We use TLS encryption in transit and encrypted storage at rest. Access is audited and minimized.</p>
+        </details>
+        <details class="card">
+          <summary>Can I book for a family member?</summary>
+          <p>Yes, you can add notes to specify who the appointment is for during booking.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container" style="display:grid; gap: 8px">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between">
+        <div class="brand"><span class="logo" aria-hidden="true">HA</span><b>HealthAssist</b></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a href="#" aria-label="Follow on Twitter" class="btn ghost">Twitter</a>
+          <a href="#" aria-label="Follow on LinkedIn" class="btn ghost">LinkedIn</a>
+          <a href="#" aria-label="Email support" class="btn ghost">Email</a>
+        </div>
+      </div>
+      <small>© <span id="year"></span> HealthAssist. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
