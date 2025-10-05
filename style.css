@@ -144,3 +144,52 @@ footer{ border-top: 1px solid color-mix(in oklab, var(--text), transparent 90%);
 @media (prefers-reduced-motion: reduce){
   *{ scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+.social-login 
+{
+  text-align: center;
+  margin-top: 20px;
+}
+
+.social-login p {
+  margin-bottom: 10px;
+  color: var(--muted, #666);
+  font-weight: 500;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn.social.twitter {
+  background-color: #1da1f2;
+  color: #fff;
+}
+
+.btn.social.linkedin {
+  background-color: #0077b5;
+  color: #fff;
+}
+
+.btn.social.email {
+  background-color: #ea4335;
+  color: #fff;
+}
+
+.btn.social:hover {
+  opacity: 0.9;
+}

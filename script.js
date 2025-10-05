@@ -24,3 +24,9 @@ function handleSubmit(e){
 
 // Set dynamic year
 document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('.btn.social').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    alert(`Logging in with ${btn.textContent.trim()}...`);
+  });
+});
